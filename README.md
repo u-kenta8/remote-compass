@@ -8,7 +8,9 @@ Most remote job boards show "Remote" as a single category, but a job that says "
 
 ## Live demo
 
-🚧 Coming soon — deploy in progress.
+👉 **[remote-compass-beta.vercel.app](https://remote-compass-beta.vercel.app/)**
+
+The live site fetches real listings from RemoteOK and Remotive on the server, scores each role by working-hour overlap with 09:00–18:00 JST (UTC+9), and refreshes hourly.
 
 ## Features
 
