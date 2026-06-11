@@ -24,7 +24,7 @@ export async function fetchRemoteOkJobs(): Promise<Job[]> {
       "User-Agent": "remote-compass/0.1 (+https://github.com/u-kenta8/remote-compass)",
       Accept: "application/json",
     },
-    next: { revalidate: 3600 },
+    next: { revalidate: 300 },
   });
 
   if (!res.ok) {
