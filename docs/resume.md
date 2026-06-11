@@ -27,16 +27,16 @@ Senior fullstack engineer with **10+ years** shipping production B2B SaaS and e-
 
 ## Experience
 
-### Senior Software Engineer — [SalesNow Co., Ltd.](https://salesnow.jp/)
+### Senior Software Engineer — [Knowns Inc.](https://knowns.jp/)
 *Osaka, Japan · 2022 – Present*
 
-AI-powered B2B data platform with **14M+ Japanese company records**, integrating Salesforce and HubSpot to help sales teams identify and prioritize leads.
+B2B SaaS consumer-research and marketing-intelligence platform that helps brands collect real-time consumer insights, brand perception data, and influencer analytics across **Japan and Asia**.
 
-- Built and maintained Go backend services powering the core company-data platform; owned API design and database modeling for the search and targeting layer.
-- Developed bidirectional integrations with Salesforce and HubSpot CRM APIs, enabling automated lead sync for enterprise customers.
-- Contributed to data pipelines processing **14M+ company records**, focusing on correctness, throughput, and production observability.
-- Shipped Next.js + React frontend features for company search, targeting, and detail UIs used daily by sales operators.
-- Delivered improvements across web and API layers in a **10-engineer** agile team practicing tight product collaboration.
+- Built and maintained Go backend services powering the consumer research platform; owned API design and data modeling for survey delivery and analytics.
+- Developed data collection and analysis pipelines processing high volumes of survey and consumer-behavior data, focusing on throughput, correctness, and production observability.
+- Shipped Next.js + React frontend features for research dashboards and data-visualization UIs used by marketing and enterprise customers.
+- Designed and maintained REST API layers consumed by enterprise marketing customers and partner integrations.
+- Delivered features end-to-end across web and API in a **10-engineer** agile team practicing tight product collaboration.
 
 **Stack:** Go · Next.js · React · Node.js · PostgreSQL · REST APIs
 
