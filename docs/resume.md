@@ -27,7 +27,7 @@ Senior fullstack engineer with **10+ years** shipping production B2B SaaS and e-
 
 ## Experience
 
-### Senior Software Engineer — SalesNow Co., Ltd.
+### Senior Software Engineer — [SalesNow Co., Ltd.](https://salesnow.jp/)
 *Osaka, Japan · 2022 – Present*
 
 AI-powered B2B data platform with **14M+ Japanese company records**, integrating Salesforce and HubSpot to help sales teams identify and prioritize leads.
@@ -40,7 +40,7 @@ AI-powered B2B data platform with **14M+ Japanese company records**, integrating
 
 **Stack:** Go · Next.js · React · Node.js · PostgreSQL · REST APIs
 
-### Senior Software Engineer — Smaregi Inc. (EC Division)
+### Senior Software Engineer — [Smaregi Inc.](https://smaregi.jp/) (EC Division)
 *Osaka, Japan · 2015 – 2022 (7 years)*
 
 Cloud POS and omnichannel commerce platform connecting physical retail with **Rakuten, Yahoo Shopping, and Amazon** marketplaces.
