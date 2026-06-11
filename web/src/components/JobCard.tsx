@@ -4,15 +4,6 @@ type Props = {
   job: ScoredJob;
 };
 
-function overlapColor(hours: number | null, isWorldwide: boolean): string {
-  if (isWorldwide) return "text-emerald-600 dark:text-emerald-400";
-  if (hours === null) return "text-zinc-500";
-  if (hours >= 4) return "text-emerald-600 dark:text-emerald-400";
-  if (hours >= 2) return "text-amber-600 dark:text-amber-400";
-  if (hours > 0) return "text-orange-600 dark:text-orange-400";
-  return "text-rose-600 dark:text-rose-400";
-}
-
 const SOURCE_LABEL: Record<ScoredJob["source"], string> = {
   remoteok: "RemoteOK",
   remotive: "Remotive",
@@ -23,27 +14,38 @@ const SOURCE_LABEL: Record<ScoredJob["source"], string> = {
   hackernews: "Hacker News",
 };
 
+function formatPostedAgo(postedAt: string): string {
+  const date = new Date(postedAt);
+  if (Number.isNaN(date.getTime())) return "recently";
+  const diff = Date.now() - date.getTime();
+  const hours = Math.floor(diff / 3600_000);
+  if (hours < 1) return "just now";
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return "yesterday";
+  if (days < 30) return `${days}d ago`;
+  const months = Math.floor(days / 30);
+  if (months === 1) return "1 month ago";
+  if (months < 12) return `${months} months ago`;
+  return `${Math.floor(months / 12)}y+ ago`;
+}
+
 export function JobCard({ job }: Props) {
-  const color = overlapColor(job.overlapHours, job.isWorldwide);
-  const region = job.rawRegion || "Region not specified";
-  const cardBorder = job.isWorldwide
-    ? "border-emerald-200 ring-1 ring-emerald-300/40 dark:border-emerald-900 dark:ring-emerald-700/40"
-    : "border-zinc-200 dark:border-zinc-800";
+  const region = job.rawRegion || "Remote";
+  const postedAgo = formatPostedAgo(job.postedAt);
 
   return (
     <a
       href={job.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group block rounded-xl border bg-white p-5 transition hover:border-emerald-500 hover:shadow-sm dark:bg-zinc-900 dark:hover:border-emerald-500 ${cardBorder}`}
+      className="group block rounded-xl border border-emerald-200 bg-white p-5 ring-1 ring-emerald-300/40 transition hover:border-emerald-500 hover:shadow-sm dark:border-emerald-900 dark:bg-zinc-900 dark:ring-emerald-700/40 dark:hover:border-emerald-500"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          {job.isWorldwide && (
-            <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-              🌏 Worldwide remote
-            </div>
-          )}
+          <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+            🌏 Worldwide remote
+          </div>
           <h3 className="truncate text-base font-semibold text-zinc-900 group-hover:text-emerald-700 dark:text-zinc-100 dark:group-hover:text-emerald-400">
             {job.title}
           </h3>
@@ -52,22 +54,13 @@ export function JobCard({ job }: Props) {
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-end">
-          {job.isWorldwide ? (
-            <>
-              <span className={`text-2xl font-bold tabular-nums ${color}`}>∞</span>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                any TZ
-              </span>
-            </>
-          ) : (
-            <>
-              <span className={`text-2xl font-bold tabular-nums ${color}`}>
-                {job.overlapHours === null ? "—" : `${job.overlapHours}h`}
-              </span>
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                overlap
-              </span>
-            </>
+          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+            {postedAgo}
+          </span>
+          {job.salary && (
+            <span className="mt-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              {job.salary}
+            </span>
           )}
         </div>
       </div>
@@ -84,16 +77,10 @@ export function JobCard({ job }: Props) {
             {tag}
           </span>
         ))}
-        {!job.isWorldwide && (
-          <span className={`rounded-full px-2 py-0.5 font-medium ${color}`}>
-            {job.overlapNote}
-          </span>
-        )}
       </div>
 
-      <div className="mt-3 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-500">
-        <span>via {SOURCE_LABEL[job.source]}</span>
-        {job.salary && <span className="font-medium">{job.salary}</span>}
+      <div className="mt-3 text-xs text-zinc-500 dark:text-zinc-500">
+        via {SOURCE_LABEL[job.source]}
       </div>
     </a>
   );

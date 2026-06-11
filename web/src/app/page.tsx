@@ -1,6 +1,7 @@
 import { loadScoredJobs } from "@/lib/aggregate";
 import type { CandidateProfile } from "@/lib/types";
 import { JobList } from "@/components/JobList";
+import { ExternalBoards } from "@/components/ExternalBoards";
 
 export const revalidate = 3600;
 
@@ -26,20 +27,21 @@ export default async function Home() {
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-6 py-12">
         <section className="flex flex-col gap-4">
           <h1 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            Remote jobs, ranked by{" "}
             <span className="underline decoration-emerald-500 decoration-4 underline-offset-4">
-              timezone overlap
-            </span>
+              Worldwide-remote
+            </span>{" "}
+            engineering roles
           </h1>
           <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">
-            Showing frontend &amp; fullstack roles from <strong>seven sources</strong> —
+            Frontend &amp; fullstack roles from <strong>seven sources</strong> —
             RemoteOK, Remotive, Arbeitnow, Himalayas, Working Nomads, WeWorkRemotely, and
-            Hacker News &ldquo;Who is hiring&rdquo;. <strong>🌏 Worldwide-remote roles
-            float to the top</strong> regardless of timezone; the rest are scored against
-            working hours <strong>09:00–18:00 JST</strong> (Asia/Tokyo, UTC+9).
-            Auto-refreshed every hour; use the button to force a fresh fetch any time.
+            Hacker News &ldquo;Who is hiring&rdquo;. <strong>Filtered to roles that
+            accept candidates worldwide</strong> — no US-only or region-locked
+            listings. Auto-refreshed every hour; use the button to force-refresh.
           </p>
         </section>
+
+        <ExternalBoards />
 
         <JobList
           initialJobs={jobs}

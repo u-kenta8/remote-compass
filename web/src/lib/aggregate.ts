@@ -99,14 +99,11 @@ export async function loadScoredJobs(
     };
   });
 
-  // Sort: worldwide first (recency-sorted), then by overlap, then by date
-  scored.sort((a, b) => {
-    if (a.isWorldwide !== b.isWorldwide) return a.isWorldwide ? -1 : 1;
-    const ah = a.overlapHours ?? -1;
-    const bh = b.overlapHours ?? -1;
-    if (bh !== ah) return bh - ah;
-    return b.postedAt.localeCompare(a.postedAt);
-  });
+  // User preference: only show worldwide-eligible roles
+  const worldwideOnly = scored.filter((j) => j.isWorldwide);
 
-  return { jobs: scored.slice(0, 100), errors };
+  // Sort worldwide jobs by recency
+  worldwideOnly.sort((a, b) => b.postedAt.localeCompare(a.postedAt));
+
+  return { jobs: worldwideOnly.slice(0, 100), errors };
 }

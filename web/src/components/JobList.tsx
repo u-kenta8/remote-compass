@@ -95,7 +95,7 @@ export function JobList({ initialJobs, initialErrors, initialFetchedAt }: Props)
             >
               {jobs.length}
             </span>{" "}
-            matching role{jobs.length === 1 ? "" : "s"}
+            worldwide remote role{jobs.length === 1 ? "" : "s"}
           </h2>
         </div>
         <div className="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
