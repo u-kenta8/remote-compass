@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Kenta Uneoka — Senior Fullstack Engineer</title>
+<style>
+  :root {
+    --ink: #111;
+    --muted: #555;
+    --accent: #047857;
+    --rule: #e5e7eb;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 28px 40px 40px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 24pt;
+    letter-spacing: -0.01em;
+  }
+  header .role {
+    margin-top: 2px;
+    font-size: 11.5pt;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  header .meta {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9.5pt;
+  }
+  header .meta a {
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+  }
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 14px 0 12px;
+  }
+  h2 {
+    font-size: 11pt;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    margin: 16px 0 6px;
+  }
+  p.summary {
+    margin: 0;
+  }
+  table.skills {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 4px;
+  }
+  table.skills td {
+    padding: 3px 8px 3px 0;
+    vertical-align: top;
+  }
+  table.skills td.label {
+    width: 130px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .role-block {
+    margin-top: 10px;
+  }
+  .role-block .title {
+    font-weight: 600;
+    font-size: 11pt;
+  }
+  .role-block .when {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 9.5pt;
+    margin-bottom: 4px;
+  }
+  .role-block .lede {
+    margin: 4px 0 6px;
+  }
+  .role-block ul {
+    margin: 4px 0 4px 18px;
+    padding: 0;
+  }
+  .role-block ul li {
+    margin-bottom: 3px;
+  }
+  .role-block .stack {
+    margin-top: 4px;
+    font-size: 9.5pt;
+    color: var(--muted);
+  }
+  .stack strong {
+    color: var(--ink);
+  }
+  .project .title {
+    font-weight: 600;
+  }
+  .project .link {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .languages li {
+    margin-bottom: 2px;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  @media print {
+    .page {
+      padding: 0;
+      max-width: 100%;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>Kenta Uneoka</h1>
+  <div class="role">Senior Fullstack Engineer — Osaka, Japan (UTC+9) · Open to fully remote roles worldwide</div>
+  <div class="meta">
+    <a href="mailto:higasitora415@gmail.com">higasitora415@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/u-kenta8">github.com/u-kenta8</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/uneoka-kenta-b138263a0/">linkedin.com/in/uneoka-kenta-b138263a0</a>
+  </div>
+</header>
+
+<hr class="rule" />
+
+<h2>Summary</h2>
+<p class="summary">
+  Senior fullstack engineer with <strong>10+ years</strong> shipping production B2B SaaS and e-commerce platforms in Japan.
+  Comfortable owning features end-to-end across Go, Node.js, TypeScript, React, and Next.js — from database schema and API
+  design through to the UI. Looking for remote roles where I can ship at a senior level and collaborate async-first with a
+  global team. Available <strong>4–6 hours overlap</strong> with EU afternoons or US early mornings.
+</p>
+
+<h2>Skills</h2>
+<table class="skills">
+  <tr><td class="label">Languages</td><td>Go · TypeScript · JavaScript · PHP · Python · Java</td></tr>
+  <tr><td class="label">Frontend</td><td>React · Next.js · Vue · Nuxt · Tailwind CSS</td></tr>
+  <tr><td class="label">Backend</td><td>Go · Node.js · PHP</td></tr>
+  <tr><td class="label">Data</td><td>PostgreSQL · MySQL · REST API design · data pipelines</td></tr>
+  <tr><td class="label">Cloud / DevOps</td><td>AWS · Docker · GitHub Actions · CI/CD</td></tr>
+  <tr><td class="label">Practices</td><td>System design · code review · mentoring · agile delivery</td></tr>
+</table>
+
+<h2>Experience</h2>
+
+<div class="role-block">
+  <div class="title">Senior Software Engineer — SalesNow Co., Ltd.</div>
+  <div class="when">Osaka, Japan · 2022 – Present</div>
+  <div class="lede">
+    AI-powered B2B data platform with <strong>14M+ Japanese company records</strong>, integrating Salesforce and HubSpot
+    to help sales teams identify and prioritize leads.
+  </div>
+  <ul>
+    <li>Built and maintained Go backend services powering the core company-data platform; owned API design and database modeling for the search and targeting layer.</li>
+    <li>Developed bidirectional integrations with Salesforce and HubSpot CRM APIs, enabling automated lead sync for enterprise customers.</li>
+    <li>Contributed to data pipelines processing <strong>14M+ company records</strong>, focusing on correctness, throughput, and production observability.</li>
+    <li>Shipped Next.js + React frontend features for company search, targeting, and detail UIs used daily by sales operators.</li>
+    <li>Delivered improvements across web and API layers in a <strong>10-engineer</strong> agile team practicing tight product collaboration.</li>
+  </ul>
+  <div class="stack"><strong>Stack:</strong> Go · Next.js · React · Node.js · PostgreSQL · REST APIs</div>
+</div>
+
+<div class="role-block">
+  <div class="title">Senior Software Engineer — Smaregi Inc. (EC Division)</div>
+  <div class="when">Osaka, Japan · 2015 – 2022 (7 years)</div>
+  <div class="lede">
+    Cloud POS and omnichannel commerce platform connecting physical retail with <strong>Rakuten, Yahoo Shopping, and
+    Amazon</strong> marketplaces.
+  </div>
+  <ul>
+    <li>Designed and shipped backend services for order management, inventory sync, and multi-channel listing across major Japanese e-commerce marketplaces.</li>
+    <li>Built B2B e-commerce features automating wholesale ordering workflows, replacing manual operations with self-service web tools.</li>
+    <li>Developed a subscription / repeat-commerce shopping cart with embedded CRM functionality to support recurring-purchase customers.</li>
+    <li>Implemented REST API integrations with Rakuten, Yahoo Shopping, Amazon, and partner POS systems — hardening idempotency and retry behavior against unreliable upstream APIs.</li>
+    <li>Contributed across the stack — PHP services on the backend, React on the frontend — and mentored junior engineers on code review practices.</li>
+  </ul>
+  <div class="stack"><strong>Stack:</strong> PHP · Node.js · React · JavaScript · MySQL · REST APIs</div>
+</div>
+
+<h2>Education</h2>
+<p style="margin:0;">
+  <strong>Master of Science, Computer Science</strong> — Tsinghua University, Beijing · 2013
+</p>
+
+<h2>Selected Projects</h2>
+<div class="project">
+  <div class="title">
+    Remote Compass —
+    <a class="link" href="https://remote-compass-beta.vercel.app/">remote-compass-beta.vercel.app</a>
+    &nbsp;·&nbsp;
+    <a class="link" href="https://github.com/u-kenta8/remote-compass">github.com/u-kenta8/remote-compass</a>
+  </div>
+  <p style="margin:4px 0 0;">
+    A remote-job aggregator that ranks listings by working-hour overlap with the candidate's timezone. Parses geographic
+    restrictions hidden inside job descriptions, maps them to canonical timezones, and scores each role against the user's
+    working window. Built with Next.js 16 (App Router, server components), TypeScript, Tailwind CSS, and a Go API service.
+  </p>
+</div>
+
+<h2>Languages</h2>
+<ul class="languages" style="margin:4px 0 0 18px;">
+  <li>Japanese — Native</li>
+  <li>English — Advanced (written and spoken; comfortable in async written collaboration)</li>
+</ul>
+
+</div>
+</body>
+</html>
