@@ -1,7 +1,6 @@
 import { loadScoredJobs } from "@/lib/aggregate";
 import type { CandidateProfile } from "@/lib/types";
 import { JobList } from "@/components/JobList";
-import { ExternalBoards } from "@/components/ExternalBoards";
 
 export const revalidate = 3600;
 
@@ -40,8 +39,6 @@ export default async function Home() {
             listings. Auto-refreshed every hour; use the button to force-refresh.
           </p>
         </section>
-
-        <ExternalBoards />
 
         <JobList
           initialJobs={jobs}
