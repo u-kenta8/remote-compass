@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { JobCard } from "./JobCard";
 import type { ScoredJob } from "@/lib/types";
 
-const POLL_INTERVAL_MS = 60_000;
+const POLL_INTERVAL_MS = 3_600_000;
 
 type ApiResponse = {
   jobs: ScoredJob[];

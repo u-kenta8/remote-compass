@@ -1,6 +1,6 @@
 export type Job = {
   id: string;
-  source: "remoteok" | "remotive";
+  source: "remoteok" | "remotive" | "arbeitnow" | "himalayas" | "workingnomads";
   title: string;
   company: string;
   url: string;

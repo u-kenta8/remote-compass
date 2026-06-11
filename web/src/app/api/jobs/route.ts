@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { loadScoredJobs } from "@/lib/aggregate";
 import type { CandidateProfile } from "@/lib/types";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const DEFAULT_CANDIDATE: CandidateProfile = {
   timezone: "Asia/Tokyo",
@@ -20,7 +20,7 @@ export async function GET() {
     },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=7200",
       },
     }
   );

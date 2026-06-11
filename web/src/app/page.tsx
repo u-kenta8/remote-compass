@@ -2,7 +2,7 @@ import { loadScoredJobs } from "@/lib/aggregate";
 import type { CandidateProfile } from "@/lib/types";
 import { JobList } from "@/components/JobList";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 const DEFAULT_CANDIDATE: CandidateProfile = {
   timezone: "Asia/Tokyo",
@@ -32,9 +32,10 @@ export default async function Home() {
             </span>
           </h1>
           <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">
-            Showing frontend &amp; fullstack roles from RemoteOK and Remotive,
-            scored against working hours <strong>09:00–18:00 JST</strong>{" "}
-            (Asia/Tokyo, UTC+9). Live-refreshed every minute.
+            Showing frontend &amp; fullstack roles from <strong>five sources</strong> —
+            RemoteOK, Remotive, Arbeitnow, Himalayas, and Working Nomads — scored
+            against working hours <strong>09:00–18:00 JST</strong> (Asia/Tokyo, UTC+9).
+            Auto-refreshed every hour; use the button to force a fresh fetch any time.
           </p>
         </section>
 

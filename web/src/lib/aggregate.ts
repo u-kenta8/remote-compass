@@ -2,6 +2,9 @@ import { parseAllowedZones } from "./regions";
 import { scoreOverlap } from "./scoring";
 import { fetchRemoteOkJobs } from "./sources/remoteok";
 import { fetchRemotiveJobs } from "./sources/remotive";
+import { fetchArbeitnowJobs } from "./sources/arbeitnow";
+import { fetchHimalayasJobs } from "./sources/himalayas";
+import { fetchWorkingNomadsJobs } from "./sources/workingnomads";
 import type { CandidateProfile, Job, ScoredJob } from "./types";
 
 const FRONTEND_KEYWORDS = [
@@ -25,22 +28,36 @@ function looksRelevant(job: Job): boolean {
   return FRONTEND_KEYWORDS.some((kw) => haystack.includes(kw));
 }
 
+type Source = {
+  name: string;
+  fetch: () => Promise<Job[]>;
+};
+
+const SOURCES: Source[] = [
+  { name: "RemoteOK", fetch: fetchRemoteOkJobs },
+  { name: "Remotive", fetch: fetchRemotiveJobs },
+  { name: "Arbeitnow", fetch: fetchArbeitnowJobs },
+  { name: "Himalayas", fetch: fetchHimalayasJobs },
+  { name: "Working Nomads", fetch: fetchWorkingNomadsJobs },
+];
+
 export async function loadScoredJobs(
   candidate: CandidateProfile
 ): Promise<{ jobs: ScoredJob[]; errors: string[] }> {
   const errors: string[] = [];
-  const [remoteOk, remotive] = await Promise.all([
-    fetchRemoteOkJobs().catch((err: Error) => {
-      errors.push(`RemoteOK: ${err.message}`);
-      return [] as Job[];
-    }),
-    fetchRemotiveJobs().catch((err: Error) => {
-      errors.push(`Remotive: ${err.message}`);
-      return [] as Job[];
-    }),
-  ]);
 
-  const all = [...remoteOk, ...remotive];
+  const results = await Promise.allSettled(SOURCES.map((s) => s.fetch()));
+
+  const all: Job[] = [];
+  results.forEach((r, i) => {
+    if (r.status === "fulfilled") {
+      all.push(...r.value);
+    } else {
+      const msg = r.reason instanceof Error ? r.reason.message : String(r.reason);
+      errors.push(`${SOURCES[i].name}: ${msg}`);
+    }
+  });
+
   const seen = new Set<string>();
   const unique = all.filter((j) => {
     const key = `${j.company.toLowerCase()}|${j.title.toLowerCase()}`;
@@ -69,5 +86,5 @@ export async function loadScoredJobs(
     return b.postedAt.localeCompare(a.postedAt);
   });
 
-  return { jobs: scored.slice(0, 50), errors };
+  return { jobs: scored.slice(0, 80), errors };
 }

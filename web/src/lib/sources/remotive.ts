@@ -25,7 +25,7 @@ export async function fetchRemotiveJobs(): Promise<Job[]> {
     headers: {
       Accept: "application/json",
     },
-    next: { revalidate: 300 },
+    next: { revalidate: 3600 },
   });
 
   if (!res.ok) {
