@@ -32,9 +32,11 @@ export default async function Home() {
             </span>
           </h1>
           <p className="max-w-2xl text-zinc-600 dark:text-zinc-400">
-            Showing frontend &amp; fullstack roles from <strong>five sources</strong> —
-            RemoteOK, Remotive, Arbeitnow, Himalayas, and Working Nomads — scored
-            against working hours <strong>09:00–18:00 JST</strong> (Asia/Tokyo, UTC+9).
+            Showing frontend &amp; fullstack roles from <strong>seven sources</strong> —
+            RemoteOK, Remotive, Arbeitnow, Himalayas, Working Nomads, WeWorkRemotely, and
+            Hacker News &ldquo;Who is hiring&rdquo;. <strong>🌏 Worldwide-remote roles
+            float to the top</strong> regardless of timezone; the rest are scored against
+            working hours <strong>09:00–18:00 JST</strong> (Asia/Tokyo, UTC+9).
             Auto-refreshed every hour; use the button to force a fresh fetch any time.
           </p>
         </section>

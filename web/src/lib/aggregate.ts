@@ -5,6 +5,8 @@ import { fetchRemotiveJobs } from "./sources/remotive";
 import { fetchArbeitnowJobs } from "./sources/arbeitnow";
 import { fetchHimalayasJobs } from "./sources/himalayas";
 import { fetchWorkingNomadsJobs } from "./sources/workingnomads";
+import { fetchWeWorkRemotelyJobs } from "./sources/weworkremotely";
+import { fetchHackerNewsJobs } from "./sources/hackernews";
 import type { CandidateProfile, Job, ScoredJob } from "./types";
 
 const FRONTEND_KEYWORDS = [
@@ -28,6 +30,20 @@ function looksRelevant(job: Job): boolean {
   return FRONTEND_KEYWORDS.some((kw) => haystack.includes(kw));
 }
 
+const WORLDWIDE_RE =
+  /\b(worldwide|anywhere|global|any\s*timezone|any\s*country|fully\s+remote|remote\s*\(?\s*global\s*\)?|no\s+location|location\s*[:\-]?\s*remote)\b/i;
+
+const REGION_RESTRICTOR_RE =
+  /\b(only|restricted|must\s+be\s+in|require[ds]?\s+(in|to\s+be)|based\s+in|located\s+in|US\s+only|UK\s+only|EU\s+only|EMEA|APAC|LATAM|Americas|Europe|Asia|Africa|Australia|UTC[+\-]\d|GMT[+\-]\d|EST|PST|CST|CET)\b/i;
+
+function detectWorldwide(rawRegion: string): boolean {
+  const text = rawRegion.trim();
+  if (!text) return false; // Empty region — don't assume worldwide
+  if (REGION_RESTRICTOR_RE.test(text)) return false; // Explicit restriction wins
+  if (WORLDWIDE_RE.test(text)) return true;
+  return false;
+}
+
 type Source = {
   name: string;
   fetch: () => Promise<Job[]>;
@@ -39,6 +55,8 @@ const SOURCES: Source[] = [
   { name: "Arbeitnow", fetch: fetchArbeitnowJobs },
   { name: "Himalayas", fetch: fetchHimalayasJobs },
   { name: "Working Nomads", fetch: fetchWorkingNomadsJobs },
+  { name: "WeWorkRemotely", fetch: fetchWeWorkRemotelyJobs },
+  { name: "Hacker News", fetch: fetchHackerNewsJobs },
 ];
 
 export async function loadScoredJobs(
@@ -71,20 +89,24 @@ export async function loadScoredJobs(
   const scored: ScoredJob[] = relevant.map((j) => {
     const allowedZones = parseAllowedZones(j.rawRegion);
     const { hours, note } = scoreOverlap(candidate, allowedZones);
+    const isWorldwide = detectWorldwide(j.rawRegion);
     return {
       ...j,
       allowedZones,
       overlapHours: hours,
-      overlapNote: note,
+      overlapNote: isWorldwide ? "Worldwide remote" : note,
+      isWorldwide,
     };
   });
 
+  // Sort: worldwide first (recency-sorted), then by overlap, then by date
   scored.sort((a, b) => {
+    if (a.isWorldwide !== b.isWorldwide) return a.isWorldwide ? -1 : 1;
     const ah = a.overlapHours ?? -1;
     const bh = b.overlapHours ?? -1;
     if (bh !== ah) return bh - ah;
     return b.postedAt.localeCompare(a.postedAt);
   });
 
-  return { jobs: scored.slice(0, 80), errors };
+  return { jobs: scored.slice(0, 100), errors };
 }

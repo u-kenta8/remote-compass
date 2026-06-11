@@ -1,6 +1,13 @@
 export type Job = {
   id: string;
-  source: "remoteok" | "remotive" | "arbeitnow" | "himalayas" | "workingnomads";
+  source:
+    | "remoteok"
+    | "remotive"
+    | "arbeitnow"
+    | "himalayas"
+    | "workingnomads"
+    | "weworkremotely"
+    | "hackernews";
   title: string;
   company: string;
   url: string;
@@ -15,6 +22,7 @@ export type ScoredJob = Job & {
   allowedZones: string[];
   overlapHours: number | null;
   overlapNote: string;
+  isWorldwide: boolean;
 };
 
 export type Timezone =
